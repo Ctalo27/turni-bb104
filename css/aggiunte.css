@@ -1,0 +1,24 @@
+/* oggi: dischetto scuro dietro il numero, la casella resta del colore del turno */
+.dc.today{box-shadow:none;isolation:isolate;color:var(--card)}
+.dc.today::before{content:'';position:absolute;left:50%;top:50%;width:68%;height:68%;transform:translate(-50%,-50%);border-radius:50%;
+  background:var(--ink);box-shadow:0 0 0 2px var(--card);z-index:-1}
+[data-theme="dark"] .dc.today{color:var(--bg)}
+/* menu BB104/BB102 */
+.pat-btn{font:inherit;color:var(--ink);text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;gap:6px;min-height:44px;
+  padding:0 6px 0 2px;border-radius:12px}
+.pat-btn .chev{font-size:.6em;color:var(--soft)}
+.pat-btn:focus-visible,.pat-menu button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.pat-menu{position:fixed;z-index:200;min-width:230px;background:var(--card);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--sh2);padding:8px}
+.pat-menu[hidden],.pat-bg[hidden]{display:none}
+.pat-menu .pm-t{font-size:.7em;font-weight:800;color:var(--soft);padding:6px 14px 4px;text-transform:uppercase}
+.pat-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 14px;border-radius:12px;font:inherit;font-weight:800;
+  color:var(--ink);text-align:left}
+.pat-menu button[aria-selected=true]{background:var(--blue-bg)}
+.pat-menu .ck{width:22px;color:var(--blue)}
+.pat-bg{cursor:pointer;position:fixed;inset:0;z-index:199;background:rgba(0,0,0,.22)}
+/* mesi passati */
+.prevchip{display:inline-block;position:relative;margin-left:auto;margin-right:8px;min-height:30px;padding:0 10px;border:1.5px solid var(--line2);
+  border-radius:99px;background:var(--card2);color:var(--ink);font-weight:800;font-size:.68em;white-space:nowrap}
+.prevchip::after{content:'';position:absolute;inset:-8px -6px}
+.month.past:not(.pshow){display:none}
+.year-block.allpast:not(.anyshow){display:none}

@@ -1,11 +1,64 @@
 /* Service worker · Turni */
-const CACHE = 'turni-v28';
-const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './turno-lavoro.png', './turno-riposo.png', './config/patterns.js', './core/dates.js', './core/holidays.js', './core/store.js', './core/shifts.js', './app.js'];
+const CACHE = 'turni-v30';
+const PRECACHE = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
+  './turno-lavoro.png',
+  './turno-riposo.png',
+  './css/aggiunte.css',
+  './css/base.css',
+  './css/calendario.css',
+  './css/consigli.css',
+  './css/finestre.css',
+  './css/oggi.css',
+  './js/app/eventi.js',
+  './js/app/main.js',
+  './js/app/novita.js',
+  './js/app/pwa.js',
+  './js/app/tastiera.js',
+  './js/app/vita.js',
+  './js/azioni/editor-orario.js',
+  './js/azioni/modifiche.js',
+  './js/azioni/navigazione.js',
+  './js/azioni/scheda-giorno.js',
+  './js/azioni/spostamento.js',
+  './js/azioni/tocco-giorno.js',
+  './js/config/turnazioni.js',
+  './js/core/archivio.js',
+  './js/core/consigli.js',
+  './js/core/date.js',
+  './js/core/festivita.js',
+  './js/core/messaggio.js',
+  './js/core/orari.js',
+  './js/core/regole-switch.js',
+  './js/core/riposi.js',
+  './js/core/turni.js',
+  './js/ui/avvisi.js',
+  './js/ui/disegna.js',
+  './js/ui/dom.js',
+  './js/ui/finestra-giorno.js',
+  './js/ui/html-calendario.js',
+  './js/ui/menu-turnazione.js',
+  './js/ui/mesi-passati.js',
+  './js/ui/messaggio-switch.js',
+  './js/ui/stato.js',
+  './js/ui/tema.js',
+  './js/ui/vista-calendario.js',
+  './js/ui/vista-consigli.js',
+  './js/ui/vista-mese.js',
+  './js/ui/vista-oggi.js',
+  './js/ui/vista-riepilogo.js',
+];
 
 self.addEventListener('install', e => {
+  // tutto o niente: con un file mancante resta la versione di prima
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => Promise.all(PRECACHE.map(u => c.add(u).catch(() => {}))))
+      .then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' }))))
   );
   self.skipWaiting();
 });
@@ -13,8 +66,16 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
+      .then(async ks => {
+        const vecchie = ks.filter(k => k !== CACHE);
+        await Promise.all(vecchie.map(k => caches.delete(k)));
+        await self.clients.claim();
+        // aggiornamento, non prima installazione: le app aperte si ricaricano sulla versione nuova.
+        // Senza attendere: la ricarica aspetta che questa attivazione sia finita.
+        if (vecchie.length) {
+          self.clients.matchAll({ type: 'window' }).then(aperte => aperte.forEach(c => c.navigate(c.url).catch(() => {})));
+        }
+      })
   );
 });
 

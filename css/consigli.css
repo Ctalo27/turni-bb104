@@ -1,0 +1,88 @@
+/* il giorno consigliato: giallo */
+body.cs-on .dc.target{background:#ffd54a;border:2px solid #b07d00;color:#3a2a00;opacity:1}
+
+.cs-gruppo{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:.72em;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--soft)}
+.cs-gruppo span{min-width:20px;padding:1px 6px;border-radius:99px;background:var(--card2);text-align:center;letter-spacing:0}
+.cs-vai{width:100%;min-height:44px;margin-top:8px;border:0;border-radius:12px;background:var(--grad);color:#fff;font:inherit;font-size:.84em;font-weight:900}
+.cs-vai:active{transform:scale(.98)}
+.cs-quando{margin-top:8px;padding:11px;border-radius:12px;background:var(--card2);text-align:center;font-size:.76em;font-weight:700;color:var(--soft)}
+.cs-regole{margin-top:10px;font-size:.7em;line-height:1.5;color:var(--soft)}.cs-regole summary{font-weight:800;min-height:32px;cursor:pointer}
+.cs-nota{font-size:.74em;color:var(--soft);padding:10px 0}
+
+/* conferma di piu' switch: riquadro in alto, come l'istruzione dello spostamento */
+.guide.cs-foglio .guide-in{display:block;padding:12px;border:1px solid var(--line2);border-radius:18px;background:var(--card);color:var(--ink);
+  box-shadow:var(--sh2)}
+.guide.cs-foglio .guide-x{display:none}
+.cf-titolo{font-size:1em;font-weight:900}
+.cf-esito{margin-top:2px;font-size:.76em;font-weight:700;color:var(--swout)}
+.cf-righe{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.cf-righe li{display:grid;grid-template-columns:1fr 20px 1fr;align-items:center;gap:4px;padding:6px 10px;border-radius:10px;background:var(--card2)}
+.cf-righe span{display:flex;align-items:baseline;gap:6px}.cf-righe span:last-child{justify-content:flex-end}
+.cf-righe small{font-size:.6em;font-weight:800;text-transform:uppercase;color:var(--soft)}
+.cf-righe b{font-size:.8em;font-weight:900;white-space:nowrap}.cf-righe i{font-style:normal;text-align:center;color:var(--faint);font-weight:900}
+.cf-tasti{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:10px}
+.cf-tasti button{min-height:44px;border-radius:12px;font:inherit;font-size:.86em;font-weight:900}
+.cf-no{border:1.5px solid var(--line2);background:var(--card2);color:var(--ink)}
+.cf-ok{border:0;background:var(--grad);color:#fff}
+
+/* giorno che lasci: rosso tratteggiato con «via»; giorno nuovo: giallo con «nuovo» */
+body.cs-on .dc.cs-via{background:var(--swin-bg);border:2.5px dashed var(--swin);color:var(--swin);box-shadow:none;transform:none;opacity:1}
+body.cs-on .dc[data-tag]{flex-direction:column;gap:1px;line-height:1}
+body.cs-on .dc[data-tag]::after{content:attr(data-tag);position:static;font-size:.68em;font-weight:900;text-transform:uppercase;letter-spacing:.2px}
+.cf-righe small.cf-via{padding:2px 6px;border-radius:6px;background:var(--swin-bg);color:var(--swin)}
+.cf-righe small.cf-nuovo{padding:2px 6px;border-radius:6px;background:#ffd54a;color:#3a2a00}
+/* ── riepilogo ── */
+.rp-riposo{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.rp-riposo:first-child{border-top:0}
+.rp-n{width:48px;flex:0 0 48px;padding:6px 0;border-radius:12px;background:var(--swout-bg);color:var(--swout);text-align:center;line-height:1.05}
+.rp-n b{display:block;font-size:1.25em;font-weight:900}.rp-n span{font-size:.55em;font-weight:800;text-transform:uppercase}
+.rp-testo{display:flex;flex-direction:column;flex:1;min-width:0}.rp-testo b{font-size:.84em;font-weight:900}.rp-testo span{font-size:.7em;
+  font-weight:700;color:var(--soft)}
+.rp-tag{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.rp-altri summary{min-height:40px;display:flex;align-items:center;justify-content:center;font-size:.76em;font-weight:900;color:var(--blue);
+  cursor:pointer;border-top:1px solid var(--line)}
+.cs-dopo-gruppo summary{cursor:pointer;min-height:44px;list-style:none}
+.cs-dopo-gruppo summary::-webkit-details-marker{display:none}
+.cs-dopo-gruppo summary::after{content:'＋';margin-left:auto;font-size:1.4em}.cs-dopo-gruppo[open] summary::after{content:'－'}
+
+/* ── sezione consigli: un livello solo ── */
+.pcard.cs-piatta{background:transparent;border:0;box-shadow:none;padding-left:0;padding-right:0}
+.cs-chip{font-size:.66em;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--hol-bg);color:var(--hol)}
+@media(max-width:379px){.rp-testo b{font-size:.76em;white-space:nowrap}.rp-riposo{gap:8px}.rp-n{width:42px;flex-basis:42px}}
+
+.cs-mini{margin-top:12px}
+.cs-mini .dc{cursor:default;font-size:.72em}
+.cs-mini .dc.cs-via{background:var(--swin-bg);border:2.5px dashed var(--swin);color:var(--swin);box-shadow:none}
+.cs-mini .dc.cs-nuovo{background:#ffd54a;border:2px solid #b07d00;color:#3a2a00}
+.cs-mini .dc[data-tag]{flex-direction:column;gap:1px;line-height:1}
+.cs-mini .dc[data-tag]::after{content:attr(data-tag);position:static;font-size:.66em;font-weight:900;text-transform:uppercase}
+
+/* ── schede dei consigli: blu, giallo e grigi soltanto ── */
+.cs-carta{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--sh);margin-bottom:14px}
+.cs-scelte{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 12px}
+.cs-scelte button{min-height:52px;border-radius:14px;border:2px solid var(--blue-bd);background:var(--card);color:var(--blue);font:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.cs-scelte button b{font-size:.9em;font-weight:900}.cs-scelte button span{font-size:.66em;font-weight:700}
+.cs-scelte button[aria-pressed=true]{border-color:transparent;background:var(--grad);color:#fff;box-shadow:var(--shblue)}
+.cs-mini .dc.cs-via,body.cs-on .dc.cs-via{background:var(--card);border:2.5px dashed var(--blue);color:var(--blue)}
+.cf-righe small.cf-via{background:var(--card);color:var(--blue);border:1.5px dashed var(--blue)}
+.cf-esito{color:var(--ink)}
+.rp-n{background:var(--blue-light);color:var(--blue)}
+
+.cs-intesta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px 0;border-top:1px solid var(--line)}
+.cs-mese{font-family:'Big Shoulders Display',sans-serif;font-size:1.3em;font-weight:900;padding-top:6px}.cs-mese small{font-size:.62em;
+  font-weight:700;color:var(--soft)}
+.cs-liberi{margin-top:6px;padding:5px 11px;border-radius:99px;background:var(--blue-light);color:var(--blue);font-size:.74em;font-weight:900;white-space:nowrap}
+.cs-note{padding:2px 14px 0;font-size:.7em;font-weight:700;color:var(--soft)}
+.cs-festa,.cs-costo{display:block}.cs-festa{color:var(--hol)}.cs-costo{color:var(--swin)}
+.cs-corpo{padding:0 12px 14px}
+.cs-mini .dc.cs-conmese{flex-direction:column;line-height:1;gap:1px}.cs-mini .dc.cs-conmese small{font-size:.66em;font-weight:900;text-transform:uppercase}
+/* ── schede piu' staccate dal fondo (solo tema chiaro) ── */
+[data-theme="light"] .month,[data-theme="light"] .pcard:not(.cs-piatta),[data-theme="light"] .cs-carta{border:1.5px solid #b3bfd2;
+  box-shadow:0 2px 4px rgba(15,27,45,.10),0 8px 22px rgba(15,27,45,.12)}
+[data-theme="light"] .cs-scelte{background:#eef2f9;border-bottom:1.5px solid var(--line)}
+[data-theme="light"] .cs-scelte button[aria-pressed=false]{background:#fff}
+[data-theme="light"] .cs-mini .dc.cs-nuovo,[data-theme="light"] body.cs-on .dc.target{background:#ffc928;border-color:#8a6100;color:#231900}
+[data-theme="light"] .cf-righe small.cf-nuovo{background:#ffc928;color:#231900}
+[data-theme="light"] .cs-gruppo,[data-theme="light"] #v-ana h3{color:#0f1b2d}

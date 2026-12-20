@@ -1,0 +1,88 @@
+.tbar,.og-mini{display:none}
+/* telefono: anni nella riga in alto, scheda di oggi compatta che si rimpicciolisce */
+@media(max-width:899px){
+  .hdr{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding-left:12px;padding-right:12px}
+  .hdr-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:6px}
+  .hdr-row{display:contents}
+  .hdr-row .brand{grid-column:1;grid-row:1;font-size:1.4em;gap:6px}
+  .ypills{grid-column:2;grid-row:1;justify-self:center;margin:0;gap:4px}
+  .yp{padding-left:9px;padding-right:9px}
+  .hdr-row .hbtns{grid-column:3;grid-row:1;gap:4px}
+  .hdr{border-bottom:0;padding-bottom:8px}
+  .tbar{display:block;margin:0 16px;visibility:hidden}
+  .og-mini{display:block;position:absolute;left:0;right:0;top:100%;padding:0 16px 8px;background:var(--bg)}
+  .tbar .og,.og-mini .og{position:relative;padding:13px 14px;border-radius:18px;box-shadow:none}
+  .tbar .og-ic,.og-mini .og-ic{width:40px;height:40px}
+  .tbar .og-time,.og-mini .og-time{font-size:1.5em;width:max-content}
+  .og-mini .og-ic,.og-mini .og-time{transform-origin:left center}
+  .og-mini .og-ic,.og-mini .og-time,.og-mini .og-cd{will-change:transform}
+  .og-mini .og-cd{transform-origin:right center}
+}
+@media(max-width:379px){.hdr{padding-left:8px;padding-right:8px}.hdr-in{column-gap:2px}.yp{padding-left:4px;padding-right:4px;
+  font-size:.7em}.hdr-row .brand{font-size:1.2em}.pat-btn .chev{display:none}}
+/* barra "oggi" */
+.og{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;font-variant-numeric:tabular-nums}
+.og-work{background:var(--grad);color:#fff;box-shadow:var(--shblue)}
+.og-rest{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh)}
+.og-ic{object-fit:contain}
+.og-lbl{font-size:.68em;font-weight:800;letter-spacing:.9px;text-transform:uppercase;line-height:1.5}
+.og-time{white-space:nowrap;font-weight:800;line-height:1.15;letter-spacing:-.3px}
+.og-info{font-size:.76em;font-weight:600;line-height:1.35;margin-top:2px}
+.og-rest .og-lbl,.og-rest .og-info{color:var(--soft)}
+.og-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:92px}
+.og-cd{font-size:.72em;font-weight:800;line-height:1.3;text-align:center;padding:5px 10px;border-radius:14px;background:rgba(255,255,255,.2)}
+.og-rest .og-cd{background:var(--blue-light);color:var(--blue)}
+.og-edit{min-width:44px;min-height:40px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12)}
+.og-rest .og-edit{border-color:var(--line2);background:var(--card2)}
+.desktop-live-strip{display:none}
+@media(min-width:900px){.desktop-live-strip{display:block}.desktop-live-strip .og{padding:12px 18px;border-radius:16px}.desktop-live-strip .og-ic{
+  width:48px;height:48px}.desktop-live-strip .og-time{font-size:1.55em}.desktop-live-strip .og-side{flex-direction:row;align-items:center;
+  max-width:none}}
+.m-yr{font-size:.72em;font-weight:700;color:var(--soft);margin-left:2px}
+/* testata su telefono: comandi tutti alti 36px, anni al centro esatto della pagina */
+@media(max-width:899px){
+  .hdr-in{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .hdr-row .brand{justify-self:start;font-size:1.3em}
+  .hdr-row .hbtns{justify-self:end;gap:4px}
+  .ypills{align-items:center;gap:3px}
+  .ypills .yp{box-sizing:border-box;height:36px;min-height:36px;min-width:36px;padding:0;display:flex;align-items:center;justify-content:center}
+  .ypills .yp.on{min-width:58px}
+  .hbtns .ibtn{width:36px;height:36px}
+  .pat-btn{min-height:36px;gap:4px}
+}
+@media(max-width:379px){.hdr-row .brand{font-size:1.15em}.ypills .yp{min-width:30px}.ypills .yp.on{min-width:52px}}
+@media(min-width:380px) and (max-width:419px){.hdr-row .brand{font-size:1.2em}}
+.calendar-frame{margin-top:4px}
+/* ── leggibilita' del calendario ── */
+.dc.gone{opacity:.42}
+/* ── carattere della scheda "oggi": un colore per situazione ── */
+.og{position:relative;overflow:hidden;isolation:isolate}
+.og::after{content:'';position:absolute;right:-34px;top:-46px;width:140px;height:140px;border-radius:50%;z-index:-1;pointer-events:none}
+.og-work::after{background:rgba(255,255,255,.12)}
+.tbar .og.og-night,.og-mini .og.og-night,.desktop-live-strip .og.og-night{color:#fff;border-color:transparent;
+  background:radial-gradient(1.5px 1.5px at 12% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 58% 14%,#fff 60%,transparent),
+  radial-gradient(1px 1px at 71% 78%,rgba(255,255,255,.8) 60%,transparent),radial-gradient(1.5px 1.5px at 93% 62%,#fff 60%,transparent),
+  radial-gradient(1px 1px at 38% 86%,rgba(255,255,255,.7) 60%,transparent),linear-gradient(135deg,#0f1b3d 0%,#1f2f6b 55%,#3b3f91 100%)}
+.og-night::after{background:radial-gradient(circle,#ffe7a3 0 22%,rgba(255,231,163,.18) 23% 45%,transparent 46%)}
+.og-night .og-lbl{color:#ffd978}.og-night .og-info{color:#c9d3f5}
+.og-night .og-cd{background:#ffd978;color:#1b2455}
+.og-night .og-edit{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12)}
+.tbar .og.og-rest,.og-mini .og.og-rest,.desktop-live-strip .og.og-rest{background:linear-gradient(135deg,#fff3dc 0%,#ffe2cc 55%,#ffd3cf 100%);
+  border-color:transparent;color:#3a1f14}
+.og-rest::after{background:radial-gradient(circle,rgba(255,153,72,.45) 0 45%,transparent 46%)}
+.og-rest .og-lbl{color:#b4481f}.og-rest .og-info{color:#7a4a36}
+.og-rest .og-cd{background:rgba(255,255,255,.75);color:#b4481f}
+.og-rest .og-edit{border-color:rgba(180,72,31,.3);background:rgba(255,255,255,.6)}
+[data-theme="dark"] .tbar .og.og-rest,[data-theme="dark"] .og-mini .og.og-rest,[data-theme="dark"] .desktop-live-strip .og.og-rest{
+  background:linear-gradient(135deg,#3a2418,#4a2a26);color:#ffe9dc}
+[data-theme="dark"] .og-rest .og-lbl{color:#ffb08a}[data-theme="dark"] .og-rest .og-info{color:#e2c2b3}
+[data-theme="dark"] .og-rest .og-cd{background:rgba(255,255,255,.12);color:#ffc3a3}
+/* sotto la scheda il calendario sfuma: nessun taglio netto e nessun angolo da raccordare */
+#og-cap{position:absolute;left:0;right:0;top:100%;height:8px;pointer-events:none;background:linear-gradient(var(--bg),transparent)}
+/* colonna delle Week: staccata dai giorni, con la W davanti, cosi' non si confonde con le date */
+.wn{align-self:stretch;display:flex;align-items:center;justify-content:center;margin-right:4px;border-right:1.5px solid var(--line2);font-size:.52em;
+  font-weight:700;color:var(--faint)}
+.wn::before{content:'W';margin-right:1px}
+.wn-now{color:var(--blue);font-weight:900;border-right:3px solid var(--blue)}
+.dnames .dn:first-child{visibility:hidden}
+@media(max-width:899px){.guide{position:sticky;top:128px;z-index:40}}
