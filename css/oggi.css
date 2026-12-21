@@ -11,6 +11,7 @@
   .hdr{border-bottom:0;padding-bottom:8px}
   /* app installata: l'intestazione sta piu' in basso, lontana dalla barra di stato e dall'isola */
   @media(display-mode:standalone){.hdr{padding-top:calc(24px + env(safe-area-inset-top))}}
+  .tbar .og-side,.og-mini .og-side{align-self:end;max-width:128px}
   .tbar{display:block;margin:0 16px;visibility:hidden}
   .og-mini{display:block;position:absolute;left:0;right:0;top:100%;padding:0 16px 8px;background:var(--bg)}
   .tbar .og,.og-mini .og{position:relative;padding:13px 14px;border-radius:18px;box-shadow:none}
@@ -34,8 +35,6 @@
 .og-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:92px}
 .og-cd{font-size:.72em;font-weight:800;line-height:1.3;text-align:center;padding:5px 10px;border-radius:14px;background:rgba(255,255,255,.2)}
 .og-rest .og-cd{background:var(--blue-light);color:var(--blue)}
-.og-edit{min-width:44px;min-height:40px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12)}
-.og-rest .og-edit{border-color:var(--line2);background:var(--card2)}
 .desktop-live-strip{display:none}
 @media(min-width:900px){.desktop-live-strip{display:block}.desktop-live-strip .og{padding:12px 18px;border-radius:16px}.desktop-live-strip .og-ic{
   width:48px;height:48px}.desktop-live-strip .og-time{font-size:1.55em}.desktop-live-strip .og-side{flex-direction:row;align-items:center;
@@ -68,13 +67,11 @@
 .og-night::after{background:radial-gradient(circle,#ffe7a3 0 22%,rgba(255,231,163,.18) 23% 45%,transparent 46%)}
 .og-night .og-lbl{color:#ffd978}.og-night .og-info{color:#c9d3f5}
 .og-night .og-cd{background:#ffd978;color:#1b2455}
-.og-night .og-edit{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12)}
 .tbar .og.og-rest,.og-mini .og.og-rest,.desktop-live-strip .og.og-rest{background:linear-gradient(135deg,#fff3dc 0%,#ffe2cc 55%,#ffd3cf 100%);
   border-color:transparent;color:#3a1f14}
 .og-rest::after{background:radial-gradient(circle,rgba(255,153,72,.45) 0 45%,transparent 46%)}
 .og-rest .og-lbl{color:#b4481f}.og-rest .og-info{color:#7a4a36}
 .og-rest .og-cd{background:rgba(255,255,255,.75);color:#b4481f}
-.og-rest .og-edit{border-color:rgba(180,72,31,.3);background:rgba(255,255,255,.6)}
 [data-theme="dark"] .tbar .og.og-rest,[data-theme="dark"] .og-mini .og.og-rest,[data-theme="dark"] .desktop-live-strip .og.og-rest{
   background:linear-gradient(135deg,#3a2418,#4a2a26);color:#ffe9dc}
 [data-theme="dark"] .og-rest .og-lbl{color:#ffb08a}[data-theme="dark"] .og-rest .og-info{color:#e2c2b3}

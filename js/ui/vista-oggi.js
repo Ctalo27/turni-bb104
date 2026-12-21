@@ -44,13 +44,10 @@ function ogHTML() {
   const notte = !c.lavoro && !!prossimo && prossimo.start - now < 12 * 3600000 && prossimo.start.getHours() < 7;
   let tipo = notte ? 'og-night' : 'og-rest';
   if (c.lavoro) tipo = 'og-work';
-  const modifica = stateK(tk).work
-    ? '<button type="button" class="og-edit" data-azione="modifica-oggi" aria-label="Modifica il turno di oggi">✏️</button>'
-    : '';
   return `<div class="og ${tipo}"><img class="og-ic" src="${c.lavoro ? 'turno-lavoro.png' : 'turno-riposo.png'}" alt="">
 <div class="og-main"><div class="og-lbl">${c.titolo}</div><div class="og-time">${c.ora}</div>
 <div class="og-info">${c.info.filter(Boolean).join(' · ')}</div></div>
-<div class="og-side">${c.conto ? `<span class="og-cd">${esc(c.conto)}</span>` : ''}${modifica}</div></div>`;
+<div class="og-side">${c.conto ? `<span class="og-cd">${esc(c.conto)}</span>` : ''}</div></div>`;
 }
 
 /* Telefono: la scheda si rimpicciolisce seguendo lo scorrimento. Niente impaginazione durante il gesto: la scheda
@@ -64,7 +61,7 @@ function misura() {
     card,
     h: card.offsetHeight,
     moves: [move(q('.og-ic'), 0.68), move(q('.og-time'), 0.8), move(q('.og-cd'), 0.92)].filter(Boolean),
-    fades: ['.og-lbl', '.og-info', '.og-edit'].map(q).filter(Boolean),
+    fades: ['.og-lbl', '.og-info'].map(q).filter(Boolean),
   };
 }
 /** la sfumatura dove il calendario sparisce sotto la scheda */

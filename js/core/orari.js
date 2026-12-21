@@ -49,7 +49,7 @@ export function fmtCountdownDate(start) {
   const giorni = Math.round((mezzanotte(start) - mezzanotte(now)) / 864e5);
   if (giorni === 0) return fmtCountdown(ms);
   if (giorni > 1) return `tra ${giorni} giorni`;
-  return `${start.getHours() < 7 ? 'stanotte' : 'domani'} alle ${pad2(start.getHours())}:${pad2(start.getMinutes())}`;
+  return `${start.getHours() < 7 ? 'Stanotte' : 'Domani'} lavori alle ${pad2(start.getHours())}:${pad2(start.getMinutes())}`;
 }
 export function turnoFinito(k) {
   return shiftsOf(k).every(t => intervallo(fromKey(k), t).end <= liveNow());

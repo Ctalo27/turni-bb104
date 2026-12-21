@@ -8,11 +8,9 @@ import * as messaggio from '../ui/messaggio-switch.js';
 import { patToggle, patClose } from '../ui/menu-turnazione.js';
 import { openMonth } from '../ui/vista-mese.js';
 import { csScegli } from '../ui/vista-consigli.js';
-import { liveTodayKey } from '../core/date.js';
 import { doUndo, switchPattern } from '../azioni/modifiche.js';
 import { setView, goToday } from '../azioni/navigazione.js';
 import { cancelPick, provaCombo, confermaCombo } from '../azioni/spostamento.js';
-import { openSheet } from '../azioni/scheda-giorno.js';
 import { onDay } from '../azioni/tocco-giorno.js';
 import { installPWA, dismissInstall } from './pwa.js';
 import { closeNews } from './novita.js';
@@ -30,7 +28,6 @@ const AZIONI = {
   giorno: el => onDay(el.dataset.date),
   mese: meseIntero,
   'mese-precedente': mesePrecedente,
-  'modifica-oggi': () => openSheet(liveTodayKey()),
   vista: el => setView(el.dataset.v),
   oggi: goToday,
   tema: toggleTheme,
