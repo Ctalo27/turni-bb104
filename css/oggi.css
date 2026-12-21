@@ -9,6 +9,8 @@
   .yp{padding-left:9px;padding-right:9px}
   .hdr-row .hbtns{grid-column:3;grid-row:1;gap:4px}
   .hdr{border-bottom:0;padding-bottom:8px}
+  /* app installata: l'intestazione sta piu' in basso, lontana dalla barra di stato e dall'isola */
+  @media(display-mode:standalone){.hdr{padding-top:calc(30px + env(safe-area-inset-top))}}
   .tbar{display:block;margin:0 16px;visibility:hidden}
   .og-mini{display:block;position:absolute;left:0;right:0;top:100%;padding:0 16px 8px;background:var(--bg)}
   .tbar .og,.og-mini .og{position:relative;padding:13px 14px;border-radius:18px;box-shadow:none}
