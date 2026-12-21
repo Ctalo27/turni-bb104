@@ -1,4 +1,4 @@
-/** Il menu per scegliere la turnazione (BB104, BB102). */
+/** Il menu per scegliere la turnazione (BB104, BB102, BB107). */
 import { $, esc } from './dom.js';
 import { PATTERNS } from '../config/turnazioni.js';
 import { M } from '../core/archivio.js';
