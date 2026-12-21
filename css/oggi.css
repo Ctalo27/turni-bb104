@@ -10,7 +10,7 @@
   .hdr-row .hbtns{grid-column:3;grid-row:1;gap:4px}
   .hdr{border-bottom:0;padding-bottom:8px}
   /* app installata: l'intestazione sta piu' in basso, lontana dalla barra di stato e dall'isola */
-  @media(display-mode:standalone){.hdr{padding-top:calc(30px + env(safe-area-inset-top))}}
+  @media(display-mode:standalone){.hdr{padding-top:calc(24px + env(safe-area-inset-top))}}
   .tbar{display:block;margin:0 16px;visibility:hidden}
   .og-mini{display:block;position:absolute;left:0;right:0;top:100%;padding:0 16px 8px;background:var(--bg)}
   .tbar .og,.og-mini .og{position:relative;padding:13px 14px;border-radius:18px;box-shadow:none}
@@ -29,7 +29,7 @@
 .og-ic{object-fit:contain}
 .og-lbl{font-size:.68em;font-weight:800;letter-spacing:.9px;text-transform:uppercase;line-height:1.5}
 .og-time{white-space:nowrap;font-weight:800;line-height:1.15;letter-spacing:-.3px}
-.og-info{font-size:.76em;font-weight:600;line-height:1.35;margin-top:2px}
+.og-info{font-size:.92em;font-weight:700;line-height:1.35;margin-top:3px}
 .og-rest .og-lbl,.og-rest .og-info{color:var(--soft)}
 .og-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:92px}
 .og-cd{font-size:.72em;font-weight:800;line-height:1.3;text-align:center;padding:5px 10px;border-radius:14px;background:rgba(255,255,255,.2)}

@@ -2,7 +2,7 @@
 import { $, desk, esc } from './dom.js';
 import { ui } from './stato.js';
 import { DF, MS } from '../config/turnazioni.js';
-import { liveNow, liveTodayKey, fmt, weekNumber } from '../core/date.js';
+import { liveNow, liveTodayKey, fmt, fromKey, weekNumber } from '../core/date.js';
 import { stateK, shiftsOf, durH } from '../core/turni.js';
 import { findOngoing, getNextShiftStart, fmtCountdown, fmtCountdownDate, remainingShiftsMonth } from '../core/orari.js';
 
@@ -11,6 +11,11 @@ export const OG_MIN = 56;
 let misure = null;
 
 const settimana = k => `Week ${weekNumber(k)}`;
+/** «Domenica 27 dicembre»: giorno e mese per esteso, piu' chiari della forma abbreviata */
+const dataEstesa = k => {
+  const t = fromKey(k).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 const orario = s => `${esc(s.s)}–${esc(s.e)}`;
 
 function contenuto(now, tk, prossimo) {
@@ -29,9 +34,9 @@ function contenuto(now, tk, prossimo) {
   }
   if (!prossimo) return { lavoro: false, titolo: 'Oggi', ora: 'Nessun turno in vista', conto, info: [data] };
   let oggi = st.hol ? esc(st.hol) : 'oggi riposo';
-  if (st.work) oggi = 'quello di oggi è finito';
+  if (st.work) oggi = '';
   return { lavoro: false, titolo: 'Prossimo turno', ora: orario(prossimo.shift), conto,
-    info: [settimana(prossimo.k), prossimo.k === tk ? 'oggi' : fmt(prossimo.k), oggi, resto] };
+    info: [prossimo.k === tk ? 'Oggi' : dataEstesa(prossimo.k), oggi] };
 }
 function ogHTML() {
   const now = liveNow(), tk = liveTodayKey(), prossimo = getNextShiftStart(), c = contenuto(now, tk, prossimo);
