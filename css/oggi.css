@@ -55,7 +55,12 @@
 @media(min-width:380px) and (max-width:419px){.hdr-row .brand{font-size:1.2em}}
 .calendar-frame{margin-top:4px}
 /* ── leggibilita' del calendario ── */
-.dc.gone{opacity:.42}
+/* giorni passati: tinte piene e tenui, non trasparenza, cosi' il numero si legge anche ora che sono spenti */
+.dc.gone{color:var(--faint)}
+.dc.gone.work,.dc.gone.swin,.dc.gone.double,.dc.gone.special{background:var(--blue-bg);color:var(--blue)}
+.dc.gone.hol,.dc.gone.wh{background:transparent;color:var(--hol)}.dc.gone.wh{border-color:var(--blue-bd);box-shadow:inset 4px 0 var(--blue-bd)}
+.dc.gone.extra{background:transparent;color:var(--extra)}.dc.gone.swout{background:transparent;color:var(--swout)}
+.dc.gone.double .dn-sh2{background:transparent}
 /* ── carattere della scheda "oggi": un colore per situazione ── */
 .og{position:relative;overflow:hidden;isolation:isolate}
 .og::after{content:'';position:absolute;right:-34px;top:-46px;width:140px;height:140px;border-radius:50%;z-index:-1;pointer-events:none}
@@ -75,7 +80,7 @@
 [data-theme="dark"] .tbar .og.og-rest,[data-theme="dark"] .og-mini .og.og-rest,[data-theme="dark"] .desktop-live-strip .og.og-rest{
   background:linear-gradient(135deg,#3a2418,#4a2a26);color:#ffe9dc}
 [data-theme="dark"] .og-rest .og-lbl{color:#ffb08a}[data-theme="dark"] .og-rest .og-info{color:#e2c2b3}
-[data-theme="dark"] .og-rest .og-cd{background:rgba(255,255,255,.12);color:#ffc3a3}
+[data-theme="dark"] .og-rest .og-cd{background:#5c382f;color:#ffc3a3}
 /* sotto la scheda il calendario sfuma: nessun taglio netto e nessun angolo da raccordare */
 #og-cap{position:absolute;left:0;right:0;top:100%;height:8px;pointer-events:none;background:linear-gradient(var(--bg),transparent)}
 /* colonna delle Week: staccata dai giorni, con la W davanti, cosi' non si confonde con le date */

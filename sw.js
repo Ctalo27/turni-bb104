@@ -1,5 +1,5 @@
 /* Service worker · Turni */
-const CACHE = 'turni-v34';
+const CACHE = 'turni-v35';
 const PRECACHE = [
   './',
   './index.html',

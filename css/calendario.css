@@ -31,7 +31,7 @@
   font-weight:900;letter-spacing:-.3px;flex-shrink:0;height:32%}
 .dc.special{background:color-mix(in srgb,var(--blue) 75%,#000);color:#fff}
 .dc.special::after{content:'⚡';position:absolute;top:1px;right:2px;font-size:.42em}
-.dc.double.special{background:var(--blue)}
+.dc.double.special{background:color-mix(in srgb,var(--blue) 75%,#000)}
 .dc.picked{border-color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 40%,transparent);transform:scale(1.12);z-index:5}
 .dc.target{border:1.5px dashed var(--swout);background:var(--swout-bg);color:var(--swout);animation:pls 1.1s infinite}
 @keyframes pls{0%,100%{opacity:1}50%{opacity:.5}}
@@ -63,7 +63,7 @@
 .ib-in{background:var(--blue-light);border:1.5px solid var(--blue-bd);border-radius:11px;padding:10px 14px;display:flex;align-items:center;gap:10px}
 .ib-tx{flex:1;font-size:.7em;font-weight:700;color:var(--ink)}
 .ib-tx small{display:block;font-size:.86em;font-weight:500;color:var(--soft);margin-top:1px}
-.ib-btn{background:var(--blue);color:#fff;border-radius:9px;padding:8px 14px;font-size:.7em;font-weight:800;flex-shrink:0}
+.ib-btn{background:var(--blue);color:var(--card);border-radius:9px;padding:8px 14px;font-size:.7em;font-weight:800;flex-shrink:0}
 .ib-x{width:28px;height:28px;border-radius:8px;background:var(--card);border:1px solid var(--line2);font-size:.8em;flex-shrink:0}
 
 /* print */
