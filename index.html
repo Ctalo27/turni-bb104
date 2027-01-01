@@ -64,7 +64,8 @@
     <div class="lg"><div class="lgd" style="background:var(--hol-bg)"></div>Festività</div>
     <div class="lg"><div class="lgd"
       style="background:var(--hol-bg);border:1px solid var(--blue);box-shadow:inset 4px 0 var(--blue)"></div>Festività · turno previsto</div>
-    <div class="lg"><b style="font-size:.9em">⚡</b>&nbsp;speciale&nbsp;&nbsp;<b style="font-size:.9em">×2</b>&nbsp;doppio</div>
+    <div class="lg"><b style="font-size:.9em">⚡</b>&nbsp;speciale&nbsp;&nbsp;<b style="font-size:.9em">×2</b>&nbsp;doppio&nbsp;&nbsp;
+      <b style="font-size:1.1em">⇄</b>&nbsp;spostato</div>
   </div>
   <div class="note27" id="note27"></div>
 </div>
@@ -109,13 +110,14 @@
 <div class="mbg" id="m-switch">
   <div class="sheet"><div class="s-handle"></div>
     <h3>Messaggio dello switch</h3>
-    <div class="s-sub">Il testo è visibile per intero. Copialo e incollalo nella chat.</div>
+    <div class="s-sub" id="switch-sub"></div>
     <textarea class="switch-copy" id="switch-copy" readonly aria-label="Messaggio dello switch"></textarea>
     <div class="switch-copy-actions">
       <button class="mbtn sec" style="flex:1" data-azione="chiudi-messaggio">Chiudi</button>
       <button class="mbtn" style="flex:1.3" data-azione="copia">📋 Copia</button>
       <button class="mbtn" id="switch-share-btn" style="flex:1.3;display:none" data-azione="condividi">📤 Condividi</button>
     </div>
+    <button class="mbtn sec" id="switch-undo-btn" data-azione="annulla-switch" hidden></button>
   </div>
 </div>
 <div class="mbg" id="m-copied">

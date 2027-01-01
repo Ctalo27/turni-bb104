@@ -12,8 +12,8 @@ import { toast, haptic } from '../ui/avvisi.js';
 import { render, ensureRenderedYear } from '../ui/vista-calendario.js';
 import { righeSwitch } from '../ui/vista-consigli.js';
 import { closeSheet } from '../ui/finestra-giorno.js';
-import { showSwitchMessage, shareSwitch } from '../ui/messaggio-switch.js';
-import { snapshot, commit } from './modifiche.js';
+import { showSwitchMessage, shareSwitch, closeSwitchMessage } from '../ui/messaggio-switch.js';
+import { snapshot, commit, doUndo, mostraAnnulla } from './modifiche.js';
 import { setView } from './navigazione.js';
 
 export function startPick(k) {
@@ -59,8 +59,13 @@ export function sposta(st) {
   M.switches.push(sw);
   ui.scelto = null;
   chiudi('guide');
-  commit('✓ Spostamento confermato');
-  shareSwitch(sw);
+  const salvato = commit(); // niente avviso: coprirebbe il messaggio, che dice già com'è andata
+  if (salvato !== null) shareSwitch(sw, { chiusura: mostraAnnulla, quanti: 1, salvato });
+}
+/** dalla finestra del messaggio: l'ultima modifica è per forza lo switch appena segnato */
+export function annullaSwitch() {
+  closeSwitchMessage();
+  doUndo('↶ Switch annullato');
 }
 const giornoBreve = k => {
   const x = fromKey(k);
@@ -112,7 +117,9 @@ export function confermaCombo() {
   snapshot();
   M.switches.push(...nuovi);
   chiudiCombo();
-  commit();                 // niente avviso: coprirebbe il messaggio da copiare
+  const salvato = commit(); // niente avviso: coprirebbe il messaggio da copiare
+  if (salvato === null) return;
   haptic();
-  showSwitchMessage(nuovi.map(switchMessage).join('\n\n'), nuovi[0].from);
+  showSwitchMessage(nuovi.map(switchMessage).join('\n\n'), nuovi[0].from,
+    { chiusura: mostraAnnulla, quanti: nuovi.length, salvato });
 }

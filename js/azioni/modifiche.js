@@ -11,7 +11,9 @@ import { closeSheet } from '../ui/finestra-giorno.js';
 const passi = [];
 let timer;
 const nascondiAnnulla = () => $('undo').classList.remove('show');
-function mostraAnnulla() {
+/** «Annulla» resta a portata per 6 secondi; dopo uno switch si conta da quando si chiude il messaggio */
+export function mostraAnnulla() {
+  if (!passi.length) return;
   $('undo').classList.add('show');
   clearTimeout(timer);
   timer = setTimeout(nascondiAnnulla, 6000);
@@ -23,7 +25,7 @@ export function snapshot() {
 }
 const torna = () => { imposta(JSON.parse(passi.pop())); invalidate(); };
 
-/** dopo aver cambiato i dati: se il disegno fallisce si torna indietro e non si salva */
+/** dopo aver cambiato i dati: se il disegno fallisce si torna indietro e non si salva. Dice se ha salvato, null se è tornata indietro */
 export function commit(msg) {
   invalidate();
   try {
@@ -34,16 +36,18 @@ export function commit(msg) {
       try { renderAll(); } catch { /* resta l'avviso */ }
     }
     toast('⚠️ Operazione annullata: dati incoerenti');
-    return;
+    return null;
   }
-  if (!salva()) toast('⚠️ Impossibile salvare (memoria piena?)');
+  const salvato = salva();
+  if (!salvato) toast('⚠️ Impossibile salvare (memoria piena?)');
   else if (msg) toast(msg);
+  return salvato;
 }
-export function doUndo() {
+export function doUndo(msg = '↶ Annullato') {
   if (!passi.length) return;
   torna();
   renderAll();
-  toast(salva() ? '↶ Annullato' : '⚠️ Impossibile salvare (memoria piena?)');
+  toast(salva() ? msg : '⚠️ Impossibile salvare (memoria piena?)');
   if (!passi.length) nascondiAnnulla();
 }
 /** chiude il pannello del giorno e conferma la modifica */

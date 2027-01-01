@@ -10,7 +10,7 @@ import { openMonth } from '../ui/vista-mese.js';
 import { csScegli } from '../ui/vista-consigli.js';
 import { doUndo, switchPattern } from '../azioni/modifiche.js';
 import { setView, goToday } from '../azioni/navigazione.js';
-import { cancelPick, provaCombo, confermaCombo } from '../azioni/spostamento.js';
+import { cancelPick, provaCombo, confermaCombo, annullaSwitch } from '../azioni/spostamento.js';
 import { onDay } from '../azioni/tocco-giorno.js';
 import { installPWA, dismissInstall } from './pwa.js';
 import { closeNews } from './novita.js';
@@ -34,7 +34,8 @@ const AZIONI = {
   turnazioni: patToggle,
   'chiudi-turnazioni': patClose,
   turnazione: el => { patClose(); switchPattern(el.dataset.p); },
-  annulla: doUndo,
+  annulla: () => doUndo(),
+  'annulla-switch': annullaSwitch,
   'annulla-spostamento': cancelPick,
   'conferma-switch': confermaCombo,
   vedi: el => provaCombo(el.dataset.mosse),

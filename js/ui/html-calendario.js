@@ -22,6 +22,7 @@ function weekCell(k, todayK) {
 }
 function cella(st, todayK, obiettivi, d) {
   let classi = `dc ${st.cls}`;
+  if (st.spostato) classi += ' spostato';
   if (st.k === todayK) classi += ' today';
   if (fromKey(st.k) < fromKey(todayK)) classi += ' gone';
   if (ui.scelto === st.k) classi += ' picked';

@@ -32,8 +32,8 @@ function descrivi(k, dt) {
   const hol = natHolName(k), spec = M.special[k]?.length ? M.special[k] : null, doppio = spec?.length > 1;
   const bw = baseWork(dt);
   const giorno = (cls, work, lbl, extra) => ({ cls, work, k, dt, hol, lbl, spec, bw, ...extra });
-  if (liberati.has(k)) return giorno('swout', false, 'Liberato', { spec: null });
-  if (arrivati.has(k)) return giorno(doppio ? 'double' : 'swin', true, 'Turno spostato');
+  if (liberati.has(k)) return giorno('swout', false, 'Liberato', { spec: null, spostato: true });
+  if (arrivati.has(k)) return giorno(doppio ? 'double' : 'swin', true, 'Turno spostato', { spostato: true });
   if (doppio) return giorno('double', true, 'Doppio turno');
   if (spec) return bw ? giorno('special', true, 'Orario speciale') : giorno('extra', true, 'Turno extra');
   if (hol) return bw ? giorno('wh', false, `${hol} · turno previsto, non lavori`) : giorno('hol', false, hol);
